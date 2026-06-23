@@ -1,0 +1,1040 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Максим & Юлия — 08.10.2026</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Great+Vibes&family=Parisienne&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+  --bg1:#fbf6f1;
+  --bg2:#fffaf7;
+  --text:#5a4a4a;
+  --accent:#caa3ad;
+  --champagne:#d8c3b0;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:"Playfair Display", serif;
+  color:var(--text);
+  background:linear-gradient(180deg,var(--bg1),var(--bg2));
+  overflow-x:hidden;
+}
+
+
+.heart-bg{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+}
+
+
+.heart-bg span{
+  position:absolute;
+  color:rgba(202,163,173,0.25);
+  animation:floatUp 18s linear infinite;
+  font-size:14px;
+}
+
+
+@keyframes floatUp{
+from{
+transform:translateY(100vh);
+opacity:0;
+}
+
+20%{
+opacity:1;
+}
+
+to{
+transform:translateY(-10vh);
+opacity:0;
+}
+}
+
+
+section{
+position:relative;
+z-index:2;
+padding:50px 16px;
+max-width:1100px;
+margin:auto;
+}
+
+
+.card{
+background:#fff;
+border-radius:18px;
+padding:22px;
+box-shadow:0 10px 30px rgba(0,0,0,.06);
+border:1px solid rgba(216,195,176,0.35);
+}
+
+/* ===== Появление блоков ===== */
+
+.fade-in{
+  opacity:0;
+  transform:translateY(40px);
+  transition:opacity 1s ease, transform 1s ease;
+}
+
+.fade-in.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+h2{
+text-align:center;
+color:var(--accent);
+}
+
+
+.names{
+font-family:"Great Vibes",cursive;
+font-size:54px;
+text-align:center;
+color:var(--accent);
+}
+
+
+.hero{
+text-align:center;
+}
+
+
+.polaroid{
+background:#fff;
+padding:12px 12px 18px;
+border-radius:8px;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+
+.photo{
+height:180px;
+width:100%;
+object-fit:cover;
+border-radius:4px;
+display:block;
+}
+
+
+.caption{
+font-size:13px;
+margin-top:8px;
+}
+
+
+.marquee{
+overflow:hidden;
+border-top:1px solid #ecdede;
+border-bottom:1px solid #ecdede;
+margin:20px 0;
+white-space:nowrap;
+}
+
+
+.marquee span{
+display:inline-block;
+white-space:nowrap;
+animation:scroll 45s linear infinite;
+}
+
+
+@keyframes scroll{
+from{
+transform:translateX(0);
+}
+to{
+transform:translateX(-50%);
+}
+}
+
+
+.timer{
+display:inline-block;
+margin-top:20px;
+padding:18px 32px;
+border-radius:22px;
+background:#fff;
+border:1px solid var(--champagne);
+position:relative;
+
+font-size:28px;
+font-weight:600;
+letter-spacing:1px;
+color:var(--accent);
+}
+
+
+.timer::before,
+.timer::after{
+content:"♥";
+position:absolute;
+color:var(--champagne);
+font-size:12px;
+}
+
+
+.timer::before{
+top:6px;
+left:8px;
+}
+
+
+.timer::after{
+bottom:6px;
+right:8px;
+}
+
+
+.invitation p{
+text-align:center;
+line-height:1.6;
+}
+
+.guest-title{
+  font-family:"Great Vibes", cursive;
+  font-size:42px;
+  font-weight:400;
+  text-align:center;
+  color:var(--accent);
+  margin-bottom:20px;
+}
+
+.address-link{
+  color:var(--accent);
+  text-decoration:none;
+  border-bottom:1px dashed var(--accent);
+  transition:.3s;
+}
+
+.address-link:hover{
+  opacity:.7;
+}
+
+/* НОВОЕ РАСПИСАНИЕ */
+
+.schedule-wrap{
+
+position:relative;
+
+display:grid;
+
+grid-template-columns:1fr 500px 1fr;
+
+align-items:center;
+
+gap:300px;
+
+margin-top:40px;
+
+min-height:100px;
+
+}
+
+
+.event{
+
+width:340px;
+text-align:center;
+padding:16px;
+border-radius:14px;
+background:#fff;
+border:1px solid #eee;
+
+opacity:0;
+transform:translateY(20px);
+transition:all .8s ease;
+
+z-index:2;
+
+}
+
+@media(min-width:701px){
+  #b.show{
+    transform:translate(60px,0);
+  }
+}
+
+
+.event.show{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+
+#lineSvg{
+position:absolute;
+left:0;
+top:0;
+width:100%;
+height:100%;
+overflow:visible;
+z-index:1;
+pointer-events:none;
+}
+
+
+path{
+
+fill:none;
+stroke:var(--accent);
+stroke-width:2;
+stroke-linecap:round;
+
+}
+
+
+#heart{
+
+font-size:34px;
+fill:var(--accent);
+
+opacity:0;
+
+text-anchor:middle;
+dominant-baseline:middle;
+
+}
+
+
+@media(max-width:700px){
+
+.schedule-wrap{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:140px;
+  min-height:650px;
+  margin-top:40px;
+}
+
+.event{
+  width:90%;
+  max-width:340px;
+}
+
+#a{
+  margin-bottom:80px;
+}
+
+
+
+#a.show,
+#b.show{
+  transform:translateY(0);
+}
+
+
+#b{
+  transform:none;
+}
+
+
+/* линия между блоками */
+#lineSvg{
+  position:absolute;
+  width:100%;
+  height:100%;
+  left:0;
+  top:0;
+}
+
+}
+
+
+
+/* ===== КАЛЕНДАРЬ В ПРИГЛАШЕНИИ ===== */
+
+.calendar-box{
+
+text-align:center;
+
+margin:35px 0;
+
+}
+
+
+.calendar-img{
+
+width:280px;
+
+max-width:90%;
+
+margin:auto;
+
+border-radius:18px;
+
+box-shadow:0 12px 30px rgba(0,0,0,.12);
+
+display:inline-block;
+
+animation:calendarAppear 1s ease;
+
+}
+
+
+
+@keyframes calendarAppear{
+
+from{
+
+opacity:0;
+
+transform:translateY(20px);
+
+}
+
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+</style>
+
+
+</head>
+
+<body>
+
+
+<div class="heart-bg" id="hearts"></div>
+<section class="hero fade-in">
+
+
+<div class="names">
+Максим & Юлия
+</div>
+
+
+<h2>
+Наконец-то мы женимся!
+</h2>
+
+
+
+<div style="display:flex;justify-content:center;flex-wrap:wrap;margin-top:25px">
+
+
+<div class="polaroid" style="max-width:650px;width:100%">
+
+
+<img 
+src="./maxim-yulia.png.png"
+class="photo"
+alt="Максим и Юлия"
+style="
+height:550px;
+max-width:700px;
+margin:auto;
+">
+
+
+<div class="caption">
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+<div class="marquee">
+
+<span>
+
+💗 ВЫ ПРИГЛАШЕНЫ • ВЫ ПРИГЛАШЕНЫ • ВЫ ПРИГЛАШЕНЫ • ВЫ ПРИГЛАШЕНЫ •
+
+💗 ВЫ ПРИГЛАШЕНЫ • ВЫ ПРИГЛАШЕНЫ • ВЫ ПРИГЛАШЕНЫ • ВЫ ПРИГЛАШЕНЫ •
+
+💗 ВЫ ПРИГЛАШЕНЫ • ВЫ ПРИГЛАШЕНЫ • ВЫ ПРИГЛАШЕНЫ • ВЫ ПРИГЛАШЕНЫ •
+
+</span>
+
+</div>
+
+
+
+<h2>
+08 • 10 • 2026
+</h2>
+
+
+
+<div class="timer" id="timer"></div>
+
+
+</section>
+
+
+
+
+
+<section class="fade-in">
+
+
+<div class="card invitation">
+
+
+<h2>
+Приглашение
+</h2>
+
+
+<p class="guest-title">
+Дорогие наши!
+</p>
+
+
+<p>
+Мы рады сообщить Вам, что состоится самое главное торжество в нашей жизни — день нашей свадьбы! Приглашаем Вас разделить с нами радость этого незабываемого дня и стать частью нашей истории.
+</p>
+
+
+
+
+<div class="calendar-box">
+
+
+<img 
+src="./calendar.png"
+class="calendar-img"
+alt="Октябрь 2026">
+
+
+</div>
+
+
+
+<p>
+💍 Будем благодарны, если Вы воздержитесь от криков «Горько» на празднике. Для нас поцелуй — это проявление чувств и любви, а не традиция по команде.
+</p>
+
+
+<p>
+📅 Пожалуйста, подтвердите своё присутствие до 31.08.2026г.
+</p>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+<section class="fade-in">
+
+<div class="card">
+
+
+<h2>
+Расписание
+</h2>
+
+
+
+
+<div class="schedule-wrap" id="schedule">
+
+
+
+<div class="event" id="a">
+
+
+<strong>
+18:00
+</strong>
+
+<br>
+
+Регистрация брака
+<br>
+
+Дворец бракосочетания №1
+
+<br>
+
+<a 
+href="https://yandex.ru/maps/2/saint-petersburg/?ll=30.294275%2C59.933803&mode=poi&poi%5Bpoint%5D=30.293945%2C59.933918&poi%5Buri%5D=ymapsbm1%3A%2F%2Forg%3Foid%3D1311913400&z=17.2"
+class="address-link">
+Английская набережная, д. 28
+</a>
+
+
+</div>
+
+
+
+
+
+<svg id="lineSvg">
+
+<path id="pathLeft"></path>
+
+<text id="heart">♥</text>
+
+<path id="pathRight"></path>
+
+</svg>
+
+
+
+
+
+
+<div class="event" id="b">
+
+
+
+<strong>
+19:30
+</strong>
+
+
+<br>
+
+Банкет
+
+<br>
+
+Ресторан «Перемена»
+
+<br>
+
+<a 
+href="https://yandex.ru/maps/org/peremena/156817551816/?ll=30.334499%2C59.959071&mode=search&sll=30.334499%2C59.959071&sspn=0.016136%2C0.005036&text=%D0%91%D0%B0%D0%BD%D0%BA%D0%B5%D1%82%20%D0%A0%D0%B5%D1%81%D1%82%D0%BE%D1%80%D0%B0%D0%BD%20%C2%AB%D0%9F%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%B0%C2%BB&z=16"
+class="address-link">
+Петроградская набережная, д. 18
+</a>
+
+
+
+
+
+</div>
+
+
+
+</div>
+
+
+</section>
+<script>
+
+
+const target =
+new Date("2026-10-08T18:00:00").getTime();
+
+
+
+setInterval(()=>{
+
+
+let d = target - Date.now();
+
+
+
+if(d < 0){
+
+document.getElementById("timer").innerText =
+"Свадьба уже состоялась 💍";
+
+return;
+
+}
+
+
+
+let days =
+Math.floor(d/86400000);
+
+
+let hrs =
+Math.floor((d%86400000)/3600000);
+
+
+let mins =
+Math.floor((d%3600000)/60000);
+
+
+let sec =
+Math.floor((d%60000)/1000);
+
+
+
+document.getElementById("timer").innerText =
+
+`${days}д ${hrs}ч ${mins}м ${sec}с`;
+
+
+
+},1000);
+
+
+
+
+/* ===== ЛИНИЯ РАСПИСАНИЯ ===== */
+
+
+function drawPath(){
+
+
+const a =
+document.getElementById("a")
+.getBoundingClientRect();
+
+
+const b =
+document.getElementById("b")
+.getBoundingClientRect();
+
+
+
+const wrap =
+document.getElementById("schedule")
+.getBoundingClientRect();
+
+
+
+const pathLeft =
+document.getElementById("pathLeft");
+
+
+const pathRight =
+document.getElementById("pathRight");
+
+
+const heart =
+document.getElementById("heart");
+
+
+
+const x1 =
+a.right - wrap.left;
+
+
+const y1 =
+a.top + a.height/2 - wrap.top;
+
+
+
+const x2 =
+b.left - wrap.left;
+
+
+const y2 =
+b.top + b.height/2 - wrap.top;
+
+
+
+const midX =
+(x1+x2)/2;
+
+
+const midY =
+(y1+y2)/2;
+
+
+
+/* левая линия */
+
+const d1 =
+
+`
+M ${x1+40} ${y1}
+
+C ${x1+120} ${y1},
+${midX-120} ${midY},
+${midX-45} ${midY}
+`;
+
+
+
+/* правая линия */
+
+const d2 =
+
+`
+M ${midX+45} ${midY}
+
+C ${midX+120} ${midY},
+${x2-120} ${y2},
+${x2} ${y2}
+
+`;
+
+pathLeft.setAttribute("d",d1);
+
+pathRight.setAttribute("d",d2);
+
+
+
+
+const len1 =
+pathLeft.getTotalLength();
+
+
+const len2 =
+pathRight.getTotalLength();
+
+
+
+pathLeft.style.strokeDasharray = len1;
+
+pathLeft.style.strokeDashoffset = len1;
+
+
+
+pathRight.style.strokeDasharray = len2;
+
+pathRight.style.strokeDashoffset = len2;
+
+
+
+
+/* сердечко */
+
+heart.setAttribute("x",midX);
+
+heart.setAttribute("y",midY);
+
+
+heart.style.opacity = 0;
+
+
+
+
+/* анимация */
+
+setTimeout(()=>{
+
+
+/* 1. левая линия */
+
+pathLeft.style.transition =
+"stroke-dashoffset 2s ease";
+
+
+pathLeft.style.strokeDashoffset = 0;
+
+
+
+
+/* 2. сердце */
+
+setTimeout(()=>{
+
+
+heart.style.transition =
+"opacity .5s ease";
+
+
+heart.style.opacity = 1;
+
+
+},1200);
+
+
+
+
+
+/* 3. правая линия */
+
+setTimeout(()=>{
+
+
+pathRight.style.transition =
+"stroke-dashoffset 2s ease";
+
+
+pathRight.style.strokeDashoffset = 0;
+
+
+},2000);
+
+
+
+},300);
+
+
+}
+
+
+
+
+
+
+/* запуск */
+
+
+window.addEventListener("load",()=>{
+
+
+/* левый блок */
+
+setTimeout(()=>{
+
+
+document.getElementById("a")
+.classList.add("show");
+
+
+},400);
+
+
+
+
+
+/* линия */
+
+setTimeout(()=>{
+
+
+drawPath();
+
+
+},1200);
+
+
+
+
+
+/* правый блок */
+
+setTimeout(()=>{
+
+
+document.getElementById("b")
+.classList.add("show");
+
+
+},4600);
+
+
+
+});
+
+
+/* ===== ПЛАВАЮЩИЕ СЕРДЕЧКИ ===== */
+
+
+const hearts =
+document.getElementById("hearts");
+
+
+
+
+function createHeart(){
+
+
+const s =
+document.createElement("span");
+
+
+
+s.innerHTML =
+"♥";
+
+
+
+s.style.left =
+Math.random()*100+"vw";
+
+s.style.top =
+Math.random()*100+"vh";
+
+s.style.animationDelay =
+Math.random()*5+"s";
+
+
+
+s.style.fontSize =
+(10+Math.random()*14)+"px";
+
+
+
+s.style.animationDuration =
+(8+Math.random()*8)+"s";
+
+
+
+hearts.appendChild(s);
+
+
+
+
+setTimeout(()=>{
+
+s.remove();
+
+},30000);
+
+
+
+}
+
+
+
+
+// сразу создаём сердечки при загрузке
+for(let i=0;i<45;i++){
+  createHeart();
+}
+
+// потом продолжаем добавлять новые
+setInterval(createHeart,250);
+
+/* ===== Анимация появления блоков ===== */
+
+const observer = new IntersectionObserver(
+(entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("show");
+    }
+  });
+},
+{
+  threshold:0.15
+});
+
+
+document.querySelectorAll(".fade-in")
+.forEach(el=>{
+  observer.observe(el);
+});
+
+
+</script>
+
+
+</body>
+
+</html>
